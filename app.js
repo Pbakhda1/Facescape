@@ -25,7 +25,7 @@ const igPreview = document.getElementById("igPreview");
 const xPreview = document.getElementById("xPreview");
 
 const generateQrBtn = document.getElementById("generateQrBtn");
-const qrCanvas = document.getElementById("qrCanvas");
+const qrCodeBox = document.getElementById("qrCodeBox");
 const qrStatus = document.getElementById("qrStatus");
 
 const startScanBtn = document.getElementById("startScanBtn");
@@ -145,11 +145,12 @@ function resetProfile() {
   photoPreview.classList.add("hidden");
   video.classList.remove("hidden");
 
+  qrCodeBox.innerHTML = "";
   qrStatus.innerHTML = "<strong>Status:</strong> Save your profile, then generate your QR code.";
   profileStatus.innerHTML = "<strong>Status:</strong> Form reset.";
 }
 
-async function generateQr() {
+function generateQr() {
   if (!savedProfile) {
     qrStatus.innerHTML = "<strong>Status:</strong> Save your profile first.";
     return;
@@ -164,12 +165,23 @@ async function generateQr() {
     x: savedProfile.x
   });
 
-  await QRCode.toCanvas(qrCanvas, payload, {
-    width: 220,
-    margin: 1
-  });
+  qrCodeBox.innerHTML = "";
 
-  qrStatus.innerHTML = "<strong>Status:</strong> QR generated successfully.";
+  try {
+    new QRCode(qrCodeBox, {
+      text: payload,
+      width: 220,
+      height: 220,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    qrStatus.innerHTML = "<strong>Status:</strong> QR generated successfully.";
+  } catch (err) {
+    qrStatus.innerHTML = "<strong>Status:</strong> QR generation failed. Check internet connection and reload.";
+    console.error(err);
+  }
 }
 
 function updateScannedResult(profile) {
@@ -216,6 +228,7 @@ async function startScanner() {
     scanStatus.innerHTML = "<strong>Status:</strong> Scanner started. Point camera at a Facescape QR code.";
   } catch (err) {
     scanStatus.innerHTML = "<strong>Status:</strong> Could not start scanner. Camera may be blocked.";
+    console.error(err);
   }
 }
 
@@ -224,7 +237,9 @@ async function stopScanner() {
     try {
       await qrScanner.stop();
       await qrScanner.clear();
-    } catch (err) {}
+    } catch (err) {
+      console.error(err);
+    }
     qrScanner = null;
   }
   scanStatus.innerHTML = "<strong>Status:</strong> Scanner stopped.";

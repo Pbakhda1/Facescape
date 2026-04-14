@@ -392,6 +392,23 @@ canvas,
   padding:14px;
 }
 
+#qrCodeBox{
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-height:220px;
+}
+
+#qrCodeBox img,
+#qrCodeBox canvas{
+  max-width:220px;
+  width:100%;
+  height:auto;
+  padding:10px;
+  background:white;
+  border-radius:14px;
+}
+
 .social-preview,
 .scan-result{
   border:1px solid rgba(255,255,255,.12);
@@ -407,6 +424,7 @@ canvas,
   padding:8px 0;
   border-bottom:1px solid rgba(255,255,255,.06);
   color:var(--muted);
+  word-break:break-word;
 }
 
 .social-row:last-child{

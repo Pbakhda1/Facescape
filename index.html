@@ -8,8 +8,13 @@
   />
   <title>Facescape</title>
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://unpkg.com/html5-qrcode" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
+
+  <!-- QR Scanner -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <!-- Reliable QR Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -54,8 +59,8 @@
           <div class="trust">
             <div class="pill">✅ Camera-friendly</div>
             <div class="pill">✅ QR profile sharing</div>
-            <div class="pill">✅ Consent-based</div>
             <div class="pill">✅ Mobile + desktop</div>
+            <div class="pill">✅ Working QR generation</div>
           </div>
         </div>
 
@@ -188,7 +193,7 @@
             </div>
 
             <div class="qr-wrap">
-              <canvas id="qrCanvas"></canvas>
+              <div id="qrCodeBox"></div>
             </div>
 
             <div class="control-row">
@@ -202,7 +207,7 @@
 
           <div class="panel">
             <div class="panel-title">Profile preview</div>
-            <div id="socialPreview" class="social-preview">
+            <div class="social-preview">
               <div class="social-row"><span>Facebook</span><strong id="fbPreview">—</strong></div>
               <div class="social-row"><span>Instagram</span><strong id="igPreview">—</strong></div>
               <div class="social-row"><span>X</span><strong id="xPreview">—</strong></div>
@@ -238,7 +243,7 @@
           <div class="panel">
             <div class="panel-title">Scanned result</div>
 
-            <div class="scan-result" id="scanResult">
+            <div class="scan-result">
               <div class="social-row"><span>Name</span><strong id="resultName">—</strong></div>
               <div class="social-row"><span>Facebook</span><strong id="resultFb">—</strong></div>
               <div class="social-row"><span>Instagram</span><strong id="resultIg">—</strong></div>
