@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1"
+  />
+  <title>Facescape</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="logo">FS</div>
+        <div class="brand-text">
+          <div class="brand-name">Facescape</div>
+          <div class="brand-tag">QR-based social connection, opt-in and camera-ready</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#how">How It Works</a>
+        <a href="#create">Create Profile</a>
+        <a href="#scan">Scan QR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Connect instantly with a personal social QR.</h1>
+          <p class="subhead">
+            Facescape is a clean, modern profile-sharing concept. A person creates their own
+            share card with links to Facebook, Instagram, and X, then shows a personal QR code
+            that others can scan with camera on phone or desktop.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn primary" href="#create">Create Your QR Profile</a>
+            <a class="btn ghost" href="#scan">Scan a QR</a>
+          </div>
+
+          <div class="creator">
+            Created by <strong>Parth Pankaj Bakhda</strong>
+          </div>
+
+          <div class="trust">
+            <div class="pill">✅ Camera-friendly</div>
+            <div class="pill">✅ QR profile sharing</div>
+            <div class="pill">✅ Consent-based</div>
+            <div class="pill">✅ Mobile + desktop</div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="card-title">What this version does</div>
+          <ul class="checklist">
+            <li>Create a shareable profile with your chosen links</li>
+            <li>Generate a personal QR code</li>
+            <li>Scan QR codes using camera</li>
+            <li>Open linked social pages instantly</li>
+          </ul>
+          <div class="note">
+            This demo is privacy-safe: it does not identify strangers by face.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>How It Works</h2>
+          <p>Fast, voluntary sharing with camera and QR.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h3>Create profile</h3>
+              <p>Add your display name, photo, and your social links.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h3>Generate QR</h3>
+              <p>The site creates a personal QR code tied to your profile card.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h3>Scan with camera</h3>
+              <p>Someone scans your QR using phone or desktop camera.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h3>Open socials</h3>
+              <p>Their device opens your chosen Facebook, Instagram, or X links.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="create" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Create Your Facescape Profile</h2>
+          <p>Build a personal QR share card with your social links.</p>
+        </div>
+
+        <div class="workspace">
+          <div class="panel">
+            <div class="panel-title">Profile details</div>
+
+            <label class="label">Display name</label>
+            <input id="displayName" type="text" placeholder="Enter your name" />
+
+            <label class="label">Facebook URL</label>
+            <input id="facebookUrl" type="url" placeholder="https://facebook.com/yourprofile" />
+
+            <label class="label">Instagram URL</label>
+            <input id="instagramUrl" type="url" placeholder="https://instagram.com/yourprofile" />
+
+            <label class="label">X URL</label>
+            <input id="xUrl" type="url" placeholder="https://x.com/yourprofile" />
+
+            <div class="control-row">
+              <button class="btn primary" id="saveProfileBtn">Save Profile</button>
+              <button class="btn" id="resetProfileBtn">Reset</button>
+            </div>
+
+            <div class="callout" id="profileStatus">
+              <strong>Status:</strong> Fill out your profile and take a photo.
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Take profile photo</div>
+
+            <div class="camera-wrap">
+              <video id="video" autoplay playsinline></video>
+              <canvas id="canvas" class="hidden"></canvas>
+              <img id="photoPreview" class="hidden" alt="Profile preview" />
+            </div>
+
+            <div class="control-row">
+              <button class="btn primary" id="startCameraBtn">Start Camera</button>
+              <button class="btn" id="captureBtn">Take Picture</button>
+              <button class="btn" id="retakeBtn">Retake</button>
+            </div>
+
+            <div class="callout" id="cameraStatus">
+              <strong>Status:</strong> Start the camera to capture a profile photo.
+            </div>
+          </div>
+        </div>
+
+        <div class="workspace qr-space">
+          <div class="panel">
+            <div class="panel-title">Your QR card</div>
+
+            <div class="profile-card">
+              <div class="profile-photo-wrap">
+                <img id="dashboardPhoto" class="profile-photo hidden" alt="Profile photo" />
+                <div id="photoPlaceholder" class="photo-placeholder">No Photo</div>
+              </div>
+
+              <div class="profile-info">
+                <h3 id="profileNamePreview">Your Name</h3>
+                <p>Facebook, Instagram, and X links ready to share</p>
+              </div>
+            </div>
+
+            <div class="qr-wrap">
+              <canvas id="qrCanvas"></canvas>
+            </div>
+
+            <div class="control-row">
+              <button class="btn primary" id="generateQrBtn">Generate QR</button>
+            </div>
+
+            <div class="callout" id="qrStatus">
+              <strong>Status:</strong> Save your profile, then generate your QR code.
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Profile preview</div>
+            <div id="socialPreview" class="social-preview">
+              <div class="social-row"><span>Facebook</span><strong id="fbPreview">—</strong></div>
+              <div class="social-row"><span>Instagram</span><strong id="igPreview">—</strong></div>
+              <div class="social-row"><span>X</span><strong id="xPreview">—</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scan" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Scan a QR Code</h2>
+          <p>Use your phone or desktop camera to scan a Facescape QR profile.</p>
+        </div>
+
+        <div class="workspace">
+          <div class="panel">
+            <div class="panel-title">QR scanner</div>
+
+            <div id="reader"></div>
+
+            <div class="control-row">
+              <button class="btn primary" id="startScanBtn">Start Scanning</button>
+              <button class="btn" id="stopScanBtn">Stop Scanning</button>
+            </div>
+
+            <div class="callout" id="scanStatus">
+              <strong>Status:</strong> Start scanning to read a Facescape QR code.
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Scanned result</div>
+
+            <div class="scan-result" id="scanResult">
+              <div class="social-row"><span>Name</span><strong id="resultName">—</strong></div>
+              <div class="social-row"><span>Facebook</span><strong id="resultFb">—</strong></div>
+              <div class="social-row"><span>Instagram</span><strong id="resultIg">—</strong></div>
+              <div class="social-row"><span>X</span><strong id="resultX">—</strong></div>
+            </div>
+
+            <div class="control-row">
+              <button class="btn primary" id="openFacebookBtn" disabled>Open Facebook</button>
+              <button class="btn" id="openInstagramBtn" disabled>Open Instagram</button>
+              <button class="btn" id="openXBtn" disabled>Open X</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="footer-brand">Facescape</div>
+          <div class="footer-sub">Created by Parth Pankaj Bakhda</div>
+        </div>
+        <div class="footer-links">
+          <a href="#how">How It Works</a>
+          <a href="#create">Create Profile</a>
+          <a href="#scan">Scan QR</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
